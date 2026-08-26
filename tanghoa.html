@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gửi em bé một nhành hoa 🌸</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: radial-gradient(circle at center, #2d1b36 0%, #0c0714 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      position: relative;
+    }
+
+    /* Hiệu ứng cánh hoa bay nền */
+    .petal {
+      position: absolute;
+      background: #ffb7c5;
+      border-radius: 150% 0 150% 0;
+      opacity: 0.7;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% {
+        transform: translate(0, -10vh) rotate(0deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate(100px, 105vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Khung hoa trung tâm */
+    .flower-container {
+      position: relative;
+      width: 200px;
+      height: 280px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .stem {
+      width: 6px;
+      height: 160px;
+      background: linear-gradient(to top, #2e7d32, #66bb6a);
+      border-radius: 4px;
+      position: relative;
+      animation: growStem 2s ease-out forwards;
+    }
+    .leaf {
+      position: absolute;
+      width: 30px;
+      height: 15px;
+      background: #66bb6a;
+      border-radius: 40px 0;
+      opacity: 0;
+      animation: appearLeaf 1s ease-out 1.5s forwards;
+    }
+    .leaf.left {
+      left: -26px;
+      top: 60px;
+      transform: rotate(-30deg);
+    }
+    .leaf.right {
+      right: -26px;
+      top: 90px;
+      transform: rotate(30deg) scaleX(-1);
+    }
+    .blossom {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      width: 80px;
+      height: 80px;
+      animation: bloom 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.8s forwards;
+    }
+    .petal-blossom {
+      position: absolute;
+      width: 40px;
+      height: 50px;
+      background: linear-gradient(to top, #ff758c, #ff7eb3);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      top: 15px;
+      left: 20px;
+      transform-origin: bottom center;
+      box-shadow: 0 0 15px rgba(255, 117, 140, 0.4);
+    }
+    .petal-blossom:nth-child(1) { transform: rotate(0deg); }
+    .petal-blossom:nth-child(2) { transform: rotate(72deg); }
+    .petal-blossom:nth-child(3) { transform: rotate(144deg); }
+    .petal-blossom:nth-child(4) { transform: rotate(216deg); }
+    .petal-blossom:nth-child(5) { transform: rotate(288deg); }
+    .center-core {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: radial-gradient(circle, #fff176 30%, #fbc02d 100%);
+      border-radius: 50%;
+      top: 27px;
+      left: 27px;
+      box-shadow: 0 0 10px #fff176;
+    }
+
+    @keyframes growStem {
+      from { height: 0; }
+      to { height: 160px; }
+    }
+    @keyframes appearLeaf {
+      to { opacity: 1; }
+    }
+    @keyframes bloom {
+      to { transform: translateX(-50%) scale(1); }
+    }
+
+    /* Hộp thông điệp */
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 24px 30px;
+      margin-top: 25px;
+      text-align: center;
+      max-width: 360px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: fadeIn 2s ease 2.5s forwards;
+      opacity: 0;
+    }
+    .card h2 {
+      font-size: 1.3rem;
+      color: #ffb7c5;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #f1f1f1;
+    }
+
+    /* Nút tương tác / Nhạc */
+    .heart-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(45deg, #ff758c, #ff7eb3);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+      transition: transform 0.2s;
+    }
+    .heart-btn:active {
+      transform: scale(0.95);
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cành hoa nở -->
+  <div class="flower-container">
+    <div class="stem">
+      <div class="leaf left"></div>
+      <div class="leaf right"></div>
+      <div class="blossom">
+        <div class="petal-blossom"></div>
+        <div class="petal-blossom"></div>
+        <div class="petal-blossom"></div>
+        <div class="petal-blossom"></div>
+        <div class="petal-blossom"></div>
+        <div class="center-core"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lời nhắn -->
+  <div class="card">
+    <h2>Gửi cô bé ở xa ✨</h2>
+    <p id="typed-text">Tuy không thể trực tiếp đưa hoa tận tay, nhưng nhành hoa này nở riêng cho em đó. Chúc em một ngày thật vui và luôn cười tươi nhé!</p>
+    <button class="heart-btn" onclick="sendHeart(event)">Chạm vào đây nè ❤️</button>
+  </div>
+
+  <!-- Nhạc nền (tùy chọn chèn link audio mp3) -->
+  <audio id="bg-music" loop>
+    <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-moment-50.mp3" type="audio/mp3" />
+  </audio>
+
+  <script>
+    // Tạo cánh hoa rơi nền
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      petal.style.left = Math.random() * window.innerWidth + 'px';
+      petal.style.width = Math.random() * 8 + 8 + 'px';
+      petal.style.height = petal.style.width;
+      petal.style.animationDuration = Math.random() * 3 + 4 + 's';
+      document.body.appendChild(petal);
+
+      setTimeout(() => {
+        petal.remove();
+      }, 7000);
+    }
+    setInterval(createPetal, 300);
+
+    // Bật nhạc & tạo hiệu ứng tim bay khi bấm nút
+    function sendHeart(e) {
+      const music = document.getElementById('bg-music');
+      if (music.paused) {
+        music.play().catch(() => {});
+      }
+
+      for (let i = 0; i < 8; i++) {
+        const heart = document.createElement('div');
+        heart.innerText = '🌸';
+        heart.style.position = 'absolute';
+        heart.style.left = e.clientX + (Math.random() * 60 - 30) + 'px';
+        heart.style.top = e.clientY + 'px';
+        heart.style.fontSize = '20px';
+        heart.style.pointerEvents = 'none';
+        heart.style.transition = 'all 1s ease-out';
+        document.body.appendChild(heart);
+
+        requestAnimationFrame(() => {
+          heart.style.top = (e.clientY - 120 - Math.random() * 50) + 'px';
+          heart.style.opacity = '0';
+        });
+
+        setTimeout(() => heart.remove(), 1000);
+      }
+    }
+  </script>
+</body>
+</html>
