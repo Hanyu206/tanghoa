@@ -11,25 +11,18 @@
       padding: 0;
     }
     body {
-  /* Thay đổi phần này */
-  background: radial-gradient(circle at center, #2d1b36 0%, #0c0714 100%),
-              url('nentanghoa.jpg'); /* ĐƯỜNG DẪN ẢNH NỀN CỦA BẠN */
-  background-blend-mode: overlay; /* Trộn màu tối với ảnh để làm nổi chữ và hoa */
-  background-size: cover; /* Ảnh phủ kín màn hình */
-  background-position: center; /* Ảnh nằm giữa */
-  background-repeat: no-repeat; /* Không lặp lại */
-  /* Hết phần thay đổi */
+      background: radial-gradient(circle at center, #2d1b36 0%, #0c0714 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      position: relative;
+    }
 
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color: #fff;
-  position: relative;
-}
     /* Hiệu ứng cánh hoa bay nền */
     .petal {
       position: absolute;
@@ -135,20 +128,18 @@
 
     /* Hộp thông điệp */
     .card {
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 20px;
-  padding: 20px 25px;
-  margin-top: 15px;
-  text-align: center;
-  width: 90%;
-  max-width: 320px; /* Cố định chiều rộng vừa vặn */
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  animation: fadeIn 1.5s ease 2.2s forwards;
-  opacity: 0;
-  z-index: 20; /* Đảm bảo nằm rõ ràng */
-}
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 24px 30px;
+      margin-top: 25px;
+      text-align: center;
+      max-width: 360px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: fadeIn 2s ease 2.5s forwards;
+      opacity: 0;
+    }
     .card h2 {
       font-size: 1.3rem;
       color: #ffb7c5;
@@ -179,22 +170,10 @@
     @keyframes fadeIn {
       to { opacity: 1; }
     }
- 
   </style>
 </head>
 <body>
-<!-- --- Code HTML mới để hiển thị 4 ảnh --- -->
-<div class="lover-images">
-  <!-- Sửa tên file ảnh của bạn vào đây (ví dụ: src="anh1.jpg") -->
-  <img src="anh1.jpg" alt="Ảnh 1" class="photo-frame photo-1">
-  <img src="anh2.png" alt="Ảnh 2" class="photo-frame photo-2">
-  <img src="anh3.jpg" alt="Ảnh 3" class="photo-frame photo-3">
-  <img src="anh4.jpg" alt="Ảnh 4" class="photo-frame photo-4">
-</div>
-<!-- --------------------------------------- -->
 
-<!-- Cành hoa nở (Code cũ) -->
-<div class="flower-container">
   <!-- Cành hoa nở -->
   <div class="flower-container">
     <div class="stem">
@@ -214,12 +193,12 @@
   <!-- Lời nhắn -->
   <div class="card">
     <h2>Gửi cô bé ở xa ✨</h2>
-    <p id="typed-text">Tuy không thể trực tiếp đưa hoa tận tay, nhưng nhành hoa này nở riêng cho em đó. Chúc cho mỗi ngày của em đều vui vẻ và hạnh phúc nho</p>
+    <p id="typed-text">Tuy không thể trực tiếp đưa hoa tận tay, nhưng nhành hoa này nở riêng cho em đó. Chúc cho mỗi ngày mới đều đến với em một cách nhẹ nhàng, vui vẻ và hạnh phúc nho</p>
     <button class="heart-btn" onclick="sendHeart(event)">Chạm vào đây nè ❤️</button>
   </div>
 
-  <!-- Nhạc nền (tùy chọn chèn link audio mp3) -->
-  <audio id="bg-music" loop>
+  <!-- Nhạc nền từ file có sẵn trong repo -->
+  <audio id="bg-music" loop preload="auto">
     <source src="Từng Ngày Yêu Em.mp3" type="audio/mp3" />
   </audio>
 
@@ -243,7 +222,7 @@
     // Bật nhạc & tạo hiệu ứng tim bay khi bấm nút
     function sendHeart(e) {
       const music = document.getElementById('bg-music');
-      if (music.paused) {
+      if (music && music.paused) {
         music.play().catch(() => {});
       }
 
